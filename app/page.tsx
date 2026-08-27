@@ -1,9 +1,10 @@
 import { MotionController } from './motion-controller';
+import { ThemeToggle } from './theme-toggle';
 
 const projects = [
-  { number: '01', title: 'MERN Authentication', kicker: 'Featured full-stack build', description: 'A complete authentication flow with JWT sessions, protected routes, and a React-to-Express architecture backed by MongoDB.', tags: ['React', 'Node.js', 'Express', 'MongoDB', 'JWT'], repo: 'https://github.com/Jagrat567/mern-authentication', live: 'https://authentication-app-xi-eosin.vercel.app', accent: 'lime' },
-  { number: '02', title: 'Password Manager', kicker: 'Product utility', description: 'A focused React application for managing credentials through a clear, usable interface with a fast Vite-powered frontend.', tags: ['React', 'Vite', 'JavaScript', 'UX'], repo: 'https://github.com/Jagrat567/password-manager', live: 'https://lockin-project.vercel.app', accent: 'violet' },
-  { number: '03', title: 'Todo Workspace', kicker: 'State & CRUD', description: 'A compact productivity app demonstrating React state management and the complete create, read, update, and delete lifecycle.', tags: ['React', 'Vite', 'CRUD', 'State'], repo: 'https://github.com/Jagrat567/Todo-app', accent: 'cyan' },
+  { number: '01', title: 'MERN Authentication', kicker: 'Featured full-stack build', description: 'A complete authentication flow with JWT sessions, protected routes, and a React-to-Express architecture backed by MongoDB.', tags: ['React', 'Node.js', 'Express', 'MongoDB', 'JWT'], repo: 'https://github.com/Jagrat567/mern-authentication', live: 'https://authentication-app-xi-eosin.vercel.app', image: '/projects/mern-authentication.png', imageAlt: 'MERN Authentication application home screen', accent: 'lime' },
+  { number: '02', title: 'Password Manager', kicker: 'Product utility', description: 'A focused React application for managing credentials through a clear, usable interface with a fast Vite-powered frontend.', tags: ['React', 'Vite', 'JavaScript', 'UX'], repo: 'https://github.com/Jagrat567/password-manager', live: 'https://lockin-project.vercel.app', image: '/projects/password-manager.png', imageAlt: 'Lockin password manager application interface', accent: 'violet' },
+  { number: '03', title: 'Todo Workspace', kicker: 'State & CRUD', description: 'A compact productivity app demonstrating React state management and the complete create, read, update, and delete lifecycle.', tags: ['React', 'Vite', 'CRUD', 'State'], repo: 'https://github.com/Jagrat567/Todo-app', image: '/projects/todo-workspace.png', imageAlt: 'Todo workspace application with three example tasks', accent: 'cyan' },
 ];
 
 const marqueeTech = ['JAVASCRIPT', 'REACT', 'NEXT.JS', 'NODE.JS', 'EXPRESS', 'MONGODB', 'REST APIs', 'GIT', 'DOCKER'];
@@ -22,7 +23,7 @@ export default function Home() {
       <header className="site-header">
         <a className="brand" href="#top" aria-label="Jagrat Bisht, home">JB<span>.</span></a>
         <nav aria-label="Primary navigation"><a href="#work">Work</a><a href="#skills">Skills</a><a href="#about">About</a></nav>
-        <a className="header-cta" href="mailto:jagratbisht60@gmail.com">Let&apos;s talk <span>↗</span></a>
+        <div className="header-actions"><ThemeToggle /><a className="header-cta" href="mailto:jagratbisht60@gmail.com">Let&apos;s talk <span>↗</span></a></div>
       </header>
 
       <section className="hero shell" id="top">
@@ -50,7 +51,7 @@ export default function Home() {
           {projects.map((project) => (
             <article className={`project-card accent-${project.accent}`} key={project.title}>
               <div className="project-topline"><span>{project.number}</span><span>{project.kicker}</span></div>
-              <div className="project-visual" aria-hidden="true"><div className="window-bar"><i /><i /><i /></div><div className="visual-content"><span className="visual-label">{project.title}</span><strong>{project.number}</strong></div></div>
+              <div className="project-visual"><div className="window-bar" aria-hidden="true"><i /><i /><i /><span>{project.title}</span></div><img className="project-screenshot" src={project.image} width="1264" height="712" loading="lazy" decoding="async" alt={project.imageAlt} /></div>
               <div className="project-content"><h3>{project.title}</h3><p>{project.description}</p><div className="tag-row">{project.tags.map((tag) => <span key={tag}>{tag}</span>)}</div><div className="project-links"><a href={project.repo} target="_blank" rel="noreferrer">View source <span>↗</span></a>{project.live ? <a href={project.live} target="_blank" rel="noreferrer">Live product <span>↗</span></a> : null}</div></div>
             </article>
           ))}
