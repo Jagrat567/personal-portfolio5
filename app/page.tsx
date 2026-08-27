@@ -1,5 +1,6 @@
 import { MotionController } from './motion-controller';
 import { ThemeToggle } from './theme-toggle';
+import { FaBookOpen, FaCompass, FaGamepad, FaGithub, FaLinkedinIn, FaMountain, FaXTwitter } from 'react-icons/fa6';
 
 const projects = [
   { number: '01', title: 'MERN Authentication', kicker: 'Featured full-stack build', description: 'A complete authentication flow with JWT sessions, protected routes, and a React-to-Express architecture backed by MongoDB.', tags: ['React', 'Node.js', 'Express', 'MongoDB', 'JWT'], repo: 'https://github.com/Jagrat567/mern-authentication', live: 'https://authentication-app-xi-eosin.vercel.app', image: '/projects/mern-authentication.png', imageAlt: 'MERN Authentication application home screen', accent: 'lime' },
@@ -17,16 +18,16 @@ const skills = [
 ];
 
 const socialLinks = [
-  { name: 'GitHub', handle: '@Jagrat567', description: 'Source code, experiments, and the complete project archive.', href: 'https://github.com/Jagrat567', number: '01' },
-  { name: 'LinkedIn', handle: 'Jagrat Bisht', description: 'Professional updates, experience, and new opportunities.', href: 'https://www.linkedin.com/in/jagrat-bisht-253772416/', number: '02' },
-  { name: 'X / Twitter', handle: '@jai_dev5', description: 'Learning in public, development notes, and ideas in progress.', href: 'https://x.com/jai_dev5', number: '03' },
+  { name: 'GitHub', handle: '@Jagrat567', description: 'Source code, experiments, and the complete project archive.', href: 'https://github.com/Jagrat567', number: '01', icon: FaGithub },
+  { name: 'LinkedIn', handle: 'Jagrat Bisht', description: 'Professional updates, experience, and new opportunities.', href: 'https://www.linkedin.com/in/jagrat-bisht-253772416/', number: '02', icon: FaLinkedinIn },
+  { name: 'X / Twitter', handle: '@jai_dev5', description: 'Learning in public, development notes, and ideas in progress.', href: 'https://x.com/jai_dev5', number: '03', icon: FaXTwitter },
 ];
 
 const hobbies = [
-  { number: '01', title: 'Gaming', description: 'Worlds, challenges, and a little friendly competition.' },
-  { number: '02', title: 'Mountains', description: 'The best place to slow down, think clearly, and reset.' },
-  { number: '03', title: 'Reading', description: 'Technology, ideas, and stories that expand the frame.' },
-  { number: '04', title: 'Exploring', description: 'New places, new tools, and unfamiliar rabbit holes.' },
+  { number: '01', title: 'Gaming', description: 'Worlds, challenges, and a little friendly competition.', icon: FaGamepad },
+  { number: '02', title: 'Mountains', description: 'The best place to slow down, think clearly, and reset.', icon: FaMountain },
+  { number: '03', title: 'Reading', description: 'Technology, ideas, and stories that expand the frame.', icon: FaBookOpen },
+  { number: '04', title: 'Exploring', description: 'New places, new tools, and unfamiliar rabbit holes.', icon: FaCompass },
 ];
 
 export default function Home() {
@@ -78,11 +79,11 @@ export default function Home() {
 
       <section className="links-section shell" id="links">
         <div className="section-heading"><div><span className="section-kicker">Links / around the web</span><h2>Find me <span className="accent-word">online.</span></h2></div><p>More code, ongoing learning, and the easiest places to start a conversation.</p></div>
-        <div className="social-links-grid">{socialLinks.map((link) => <a className="social-link-card" href={link.href} target="_blank" rel="noreferrer" key={link.name}><span className="social-number">{link.number}</span><div><h3>{link.name}</h3><strong>{link.handle}</strong><p>{link.description}</p></div><i aria-hidden="true">↗</i></a>)}</div>
+        <div className="social-links-grid">{socialLinks.map(({ icon: Icon, ...link }) => <a className="social-link-card" href={link.href} target="_blank" rel="noreferrer" key={link.name}><span className="social-number">{link.number}</span><Icon className="social-icon" aria-hidden="true" /><div><h3>{link.name}</h3><strong>{link.handle}</strong><p>{link.description}</p></div><i aria-hidden="true">↗</i></a>)}</div>
       </section>
 
       <section className="off-clock-section">
-        <div className="shell"><div className="off-clock-heading"><span className="section-kicker">Off the clock / beyond code</span><h2>What keeps me <span className="accent-word">curious.</span></h2><p>The interests that help me recharge, find perspective, and return to the screen with better ideas.</p></div><div className="hobby-grid">{hobbies.map((hobby) => <article className="hobby-card" key={hobby.title}><span>{hobby.number}</span><h3>{hobby.title}</h3><p>{hobby.description}</p></article>)}</div></div>
+        <div className="shell"><div className="off-clock-heading"><span className="section-kicker">Off the clock / beyond code</span><h2>What keeps me <span className="accent-word">curious.</span></h2><p>The interests that help me recharge, find perspective, and return to the screen with better ideas.</p></div><div className="hobby-grid">{hobbies.map(({ icon: Icon, ...hobby }) => <article className="hobby-card" key={hobby.title}><span>{hobby.number}</span><Icon className="hobby-icon" aria-hidden="true" /><h3>{hobby.title}</h3><p>{hobby.description}</p></article>)}</div></div>
       </section>
 
       <section className="contact-section"><div className="contact-orb orb-one" aria-hidden="true" /><div className="contact-orb orb-two" aria-hidden="true" /><div className="shell contact-inner"><span className="section-kicker">Have a role, idea, or build in mind?</span><h2>Let&apos;s make something<br /><span className="accent-word">useful</span> together.</h2><a className="contact-email" href="mailto:jagratbisht60@gmail.com">jagratbisht60@gmail.com <span>↗</span></a><div className="social-row"><a href="https://github.com/Jagrat567" target="_blank" rel="noreferrer">GitHub</a><a href="https://www.linkedin.com/in/jagrat-bisht-253772416/" target="_blank" rel="noreferrer">LinkedIn</a><a href="https://x.com/jai_dev5" target="_blank" rel="noreferrer">X / Twitter</a></div></div></section>
