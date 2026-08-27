@@ -118,6 +118,23 @@ export function MotionController() {
           .from('.about-columns p', { y: 30, opacity: 0, duration: 0.65, stagger: 0.12 }, '-=0.4')
           .from('.about-stats > div', { y: 26, opacity: 0, duration: 0.55, stagger: 0.1 }, '-=0.3');
 
+        gsap.from('.social-link-card', {
+          y: 48,
+          opacity: 0,
+          duration: 0.72,
+          stagger: 0.1,
+          ease: 'power3.out',
+          scrollTrigger: { trigger: '.social-links-grid', start: 'top 82%', once: true },
+        });
+
+        const offClockTimeline = gsap.timeline({
+          scrollTrigger: { trigger: '.off-clock-section', start: 'top 78%', once: true },
+        });
+
+        offClockTimeline
+          .from('.off-clock-heading > *', { y: 38, opacity: 0, duration: 0.7, stagger: 0.1, ease: 'power3.out' })
+          .from('.hobby-card', { y: 42, opacity: 0, duration: 0.65, stagger: 0.09, ease: 'power3.out' }, '-=0.35');
+
         const contactTimeline = gsap.timeline({
           scrollTrigger: { trigger: '.contact-section', start: 'top 75%', once: true },
         });
