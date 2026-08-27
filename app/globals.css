@@ -4,7 +4,7 @@
   color-scheme: dark;
   --ink: #f2f0e9;
   --paper: #0b0d0a;
-  --acid: #FF6B4A;
+  --acid: #FFB547;
   --muted: #a2a69a;
   --line: rgba(242, 240, 233, 0.18);
   --surface: #191c17;
@@ -95,7 +95,7 @@ section[id] { scroll-margin-top: 104px; }
 .project-card:first-child .project-content > p { min-height: auto; font-size: 15px; }
 .project-topline { display: flex; justify-content: space-between; margin-bottom: 18px; font: 700 10px/1 monospace; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
 .project-visual { height: 265px; padding: 12px; overflow: hidden; transform-origin: 50% 100%; will-change: transform; background: #d9d8d1; }
-.accent-lime .project-visual { background: #ff9c85; } .accent-violet .project-visual { background: #cfc4ff; } .accent-cyan .project-visual { background: #aee9e8; } .accent-orange .project-visual { background: #f0bd87; }
+.accent-lime .project-visual { background: #ffd18a; } .accent-violet .project-visual { background: #cfc4ff; } .accent-cyan .project-visual { background: #aee9e8; } .accent-orange .project-visual { background: #f0bd87; }
 .window-bar { height: 28px; display: flex; align-items: center; gap: 5px; padding: 0 9px; background: rgba(255,255,255,.75); border-bottom: 1px solid rgba(19,21,18,.15); }
 .window-bar i { width: 6px; height: 6px; background: #131512; border-radius: 50%; opacity: .35; }
 .window-bar span { margin-left: 8px; overflow: hidden; color: #131512; opacity: .58; font: 700 8px/1 monospace; letter-spacing: .08em; text-overflow: ellipsis; text-transform: uppercase; white-space: nowrap; }
@@ -159,7 +159,7 @@ section[id] { scroll-margin-top: 104px; }
 
 .contact-section { min-height: 650px; position: relative; overflow: hidden; background: var(--acid); color: #131512; border-top: 1px solid #131512; display: flex; align-items: center; }
 .contact-inner { position: relative; z-index: 2; text-align: center; }
-.contact-inner .section-kicker { justify-content: center; color: #4a241c; font-family: Arial, Helvetica, sans-serif; font-size: 50px; font-weight: 700; line-height: 1.05; letter-spacing: -.045em; text-transform: none; }
+.contact-inner .section-kicker { justify-content: center; color: #4a3208; font-family: Arial, Helvetica, sans-serif; font-size: 50px; font-weight: 700; line-height: 1.05; letter-spacing: -.045em; text-transform: none; }
 .contact-inner h2 { margin: 20px 0 42px; font-size: clamp(58px, 8vw, 108px); line-height: .88; letter-spacing: -.075em; }
 .contact-email { display: inline-flex; gap: 40px; padding: 18px 22px; background: #131512; color: white; font-size: 14px; font-weight: 800; }
 .social-row { display: flex; justify-content: center; gap: 30px; margin-top: 40px; font-size: 12px; font-weight: 800; }
