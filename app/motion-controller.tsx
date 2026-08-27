@@ -54,6 +54,26 @@ export function MotionController() {
           },
         });
 
+        const navigationLinks = gsap.utils.toArray<HTMLAnchorElement>('.site-header nav a');
+        const setActiveNavigation = (href: string) => {
+          navigationLinks.forEach((link) => {
+            const isActive = link.getAttribute('href') === href;
+            link.classList.toggle('is-active', isActive);
+            if (isActive) link.setAttribute('aria-current', 'location');
+            else link.removeAttribute('aria-current');
+          });
+        };
+
+        ['#work', '#skills', '#about', '#links'].forEach((href) => {
+          ScrollTrigger.create({
+            trigger: href,
+            start: 'top 48%',
+            end: 'bottom 48%',
+            onEnter: () => setActiveNavigation(href),
+            onEnterBack: () => setActiveNavigation(href),
+          });
+        });
+
         gsap.utils.toArray<HTMLElement>('.section-heading').forEach((heading) => {
           gsap.from(heading.children, {
             y: 42,
