@@ -1,8 +1,12 @@
+import { MotionController } from './motion-controller';
+
 const projects = [
   { number: '01', title: 'MERN Authentication', kicker: 'Featured full-stack build', description: 'A complete authentication flow with JWT sessions, protected routes, and a React-to-Express architecture backed by MongoDB.', tags: ['React', 'Node.js', 'Express', 'MongoDB', 'JWT'], repo: 'https://github.com/Jagrat567/mern-authentication', live: 'https://authentication-app-xi-eosin.vercel.app', accent: 'lime' },
   { number: '02', title: 'Password Manager', kicker: 'Product utility', description: 'A focused React application for managing credentials through a clear, usable interface with a fast Vite-powered frontend.', tags: ['React', 'Vite', 'JavaScript', 'UX'], repo: 'https://github.com/Jagrat567/password-manager', live: 'https://lockin-project.vercel.app', accent: 'violet' },
   { number: '03', title: 'Todo Workspace', kicker: 'State & CRUD', description: 'A compact productivity app demonstrating React state management and the complete create, read, update, and delete lifecycle.', tags: ['React', 'Vite', 'CRUD', 'State'], repo: 'https://github.com/Jagrat567/Todo-app', accent: 'cyan' },
 ];
+
+const marqueeTech = ['JAVASCRIPT', 'REACT', 'NEXT.JS', 'NODE.JS', 'EXPRESS', 'MONGODB', 'REST APIs', 'GIT', 'DOCKER'];
 
 const skills = [
   { index: '01', title: 'Frontend', items: ['JavaScript', 'React', 'Next.js', 'HTML5', 'CSS3', 'Responsive UI'] },
@@ -14,6 +18,7 @@ const skills = [
 export default function Home() {
   return (
     <main>
+      <MotionController />
       <header className="site-header">
         <a className="brand" href="#top" aria-label="Jagrat Bisht, home">JB<span>.</span></a>
         <nav aria-label="Primary navigation"><a href="#work">Work</a><a href="#skills">Skills</a><a href="#about">About</a></nav>
@@ -23,7 +28,7 @@ export default function Home() {
       <section className="hero shell" id="top">
         <div className="hero-copy">
           <div className="hero-intro"><div className="eyebrow"><i /> Available for opportunities</div><p>Computer science student.<br />Building full-stack products.</p></div>
-          <h1><span>JAGRAT</span><span>BISHT</span></h1>
+          <h1><span className="hero-title-mask"><span className="hero-title-line">JAGRAT</span></span><span className="hero-title-mask"><span className="hero-title-line">BISHT</span></span></h1>
           <p className="hero-lede">I design and build useful web products—from thoughtful interfaces to APIs, authentication, and data.</p>
           <div className="hero-actions">
             <a className="button button-primary" href="#work">Explore selected work <span>↓</span></a>
@@ -37,7 +42,7 @@ export default function Home() {
         <div className="hero-rail" aria-hidden="true"><span>SCROLL TO DISCOVER</span><i /></div>
       </section>
 
-      <section className="proof-strip" aria-label="Technology stack"><div className="proof-track"><span>JAVASCRIPT</span><i>·</i><span>REACT</span><i>·</i><span>NEXT.JS</span><i>·</i><span>NODE.JS</span><i>·</i><span>EXPRESS</span><i>·</i><span>MONGODB</span><i>·</i><span>REST APIs</span><i>·</i><span>GIT</span><i>·</i><span>DOCKER</span><i>·</i></div></section>
+      <section className="proof-strip" aria-label="Technology stack"><div className="proof-track">{[0, 1].map((sequence) => <div className="proof-sequence" aria-hidden={sequence === 1} key={sequence}>{marqueeTech.map((tech) => <span key={`${sequence}-${tech}`}>{tech}<i>·</i></span>)}</div>)}</div></section>
 
       <section className="work-section shell" id="work">
         <div className="section-heading"><div><span className="section-kicker">Selected work / 2026</span><h2>Projects with a purpose.</h2></div><p>Chosen to show product range—from secure application flows to responsive, user-facing experiences.</p></div>
