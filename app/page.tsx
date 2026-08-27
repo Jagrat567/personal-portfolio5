@@ -1,0 +1,66 @@
+const projects = [
+  { number: '01', title: 'MERN Authentication', kicker: 'Featured full-stack build', description: 'A complete authentication flow with JWT sessions, protected routes, and a React-to-Express architecture backed by MongoDB.', tags: ['React', 'Node.js', 'Express', 'MongoDB', 'JWT'], repo: 'https://github.com/Jagrat567/mern-authentication', live: 'https://authentication-app-xi-eosin.vercel.app', accent: 'lime' },
+  { number: '02', title: 'Password Manager', kicker: 'Product utility', description: 'A focused React application for managing credentials through a clear, usable interface with a fast Vite-powered frontend.', tags: ['React', 'Vite', 'JavaScript', 'UX'], repo: 'https://github.com/Jagrat567/password-manager', live: 'https://lockin-project.vercel.app', accent: 'violet' },
+  { number: '03', title: 'Todo Workspace', kicker: 'State & CRUD', description: 'A compact productivity app demonstrating React state management and the complete create, read, update, and delete lifecycle.', tags: ['React', 'Vite', 'CRUD', 'State'], repo: 'https://github.com/Jagrat567/Todo-app', accent: 'cyan' },
+  { number: '04', title: 'TaskFlow SaaS', kicker: 'Commercial frontend', description: 'A responsive product landing page built to communicate value quickly across desktop and mobile—useful practice in conversion-minded UI.', tags: ['HTML', 'CSS', 'Responsive UI', 'Landing Page'], repo: 'https://github.com/Jagrat567/saas-landing-page', accent: 'orange' },
+];
+
+const skills = [
+  { index: '01', title: 'Frontend', items: ['JavaScript', 'React', 'Next.js', 'HTML5', 'CSS3', 'Responsive UI'] },
+  { index: '02', title: 'Backend', items: ['Node.js', 'Express', 'REST APIs', 'JWT Auth', 'MongoDB'] },
+  { index: '03', title: 'Workflow', items: ['Git & GitHub', 'Vite', 'Docker', 'Vercel', 'API Integration'] },
+  { index: '04', title: 'Exploring', items: ['Data Structures', 'Algorithms', 'AI Integration', 'Open Source'] },
+];
+
+export default function Home() {
+  return (
+    <main>
+      <header className="site-header">
+        <a className="brand" href="#top" aria-label="Jagrat Bisht, home">JB<span>.</span></a>
+        <nav aria-label="Primary navigation"><a href="#work">Work</a><a href="#skills">Skills</a><a href="#about">About</a></nav>
+        <a className="header-cta" href="mailto:jagratbisht60@gmail.com">Let&apos;s talk <span>↗</span></a>
+      </header>
+
+      <section className="hero shell" id="top">
+        <div className="hero-copy">
+          <div className="hero-intro"><div className="eyebrow"><i /> Available for opportunities</div><p>Computer science student.<br />Building full-stack products.</p></div>
+          <h1><span>JAGRAT</span><span>BISHT</span></h1>
+          <p className="hero-lede">I design and build useful web products—from thoughtful interfaces to APIs, authentication, and data.</p>
+          <div className="hero-actions">
+            <a className="button button-primary" href="#work">Explore selected work <span>↓</span></a>
+            <a className="button button-ghost" href="https://github.com/Jagrat567" target="_blank" rel="noreferrer">GitHub profile <span>↗</span></a>
+          </div>
+        </div>
+        <aside className="profile-card" aria-label="Profile summary">
+          <div className="portrait-wrap"><img src="https://github.com/Jagrat567.png?size=360" width="360" height="360" alt="Jagrat Bisht" /><span className="availability-dot" title="Open to opportunities" /></div>
+          <div className="profile-card-body"><span className="micro-label">Currently</span><p>Building full-stack apps, sharpening DSA, and exploring AI.</p><div className="mini-stack"><span>React</span><span>Next.js</span><span>Node.js</span><span>MongoDB</span></div></div>
+        </aside>
+        <div className="hero-rail" aria-hidden="true"><span>SCROLL TO DISCOVER</span><i /></div>
+      </section>
+
+      <section className="proof-strip" aria-label="Technology stack"><div className="proof-track"><span>JAVASCRIPT</span><i>·</i><span>REACT</span><i>·</i><span>NEXT.JS</span><i>·</i><span>NODE.JS</span><i>·</i><span>EXPRESS</span><i>·</i><span>MONGODB</span><i>·</i><span>REST APIs</span><i>·</i><span>GIT</span><i>·</i><span>DOCKER</span><i>·</i></div></section>
+
+      <section className="work-section shell" id="work">
+        <div className="section-heading"><div><span className="section-kicker">Selected work / 2026</span><h2>Projects with a purpose.</h2></div><p>Chosen to show product range—from secure application flows to responsive, user-facing experiences.</p></div>
+        <div className="project-grid">
+          {projects.map((project) => (
+            <article className={`project-card accent-${project.accent}`} key={project.title}>
+              <div className="project-topline"><span>{project.number}</span><span>{project.kicker}</span></div>
+              <div className="project-visual" aria-hidden="true"><div className="window-bar"><i /><i /><i /></div><div className="visual-content"><span className="visual-label">{project.title}</span><strong>{project.number}</strong></div></div>
+              <div className="project-content"><h3>{project.title}</h3><p>{project.description}</p><div className="tag-row">{project.tags.map((tag) => <span key={tag}>{tag}</span>)}</div><div className="project-links"><a href={project.repo} target="_blank" rel="noreferrer">View source <span>↗</span></a>{project.live ? <a href={project.live} target="_blank" rel="noreferrer">Live product <span>↗</span></a> : null}</div></div>
+            </article>
+          ))}
+        </div>
+        <a className="all-projects" href="https://github.com/Jagrat567?tab=repositories" target="_blank" rel="noreferrer">Browse all public repositories <span>↗</span></a>
+      </section>
+
+      <section className="skills-section" id="skills"><div className="shell"><div className="section-heading light-heading"><div><span className="section-kicker">Capabilities / toolbox</span><h2>From interface to API.</h2></div><p>A growing full-stack toolkit grounded in JavaScript, product thinking, and consistent hands-on building.</p></div><div className="skills-grid">{skills.map((skill) => <article className="skill-card" key={skill.title}><span className="skill-index">{skill.index}</span><h3>{skill.title}</h3><ul>{skill.items.map((item) => <li key={item}>{item}</li>)}</ul></article>)}</div></div></section>
+
+      <section className="about-section shell" id="about"><div className="about-label"><span>ABOUT</span><i /></div><div className="about-copy"><h2>I care about the space between <em>“it works”</em> and <em>“people want to use it.”</em></h2><div className="about-columns"><p>I&apos;m a computer science student and full-stack developer based in Gurgaon. I learn by shipping—building interfaces, connecting APIs, handling application state, and taking features all the way to deployment.</p><p>I&apos;m interested in startup teams and engineering environments where curiosity, ownership, and fast feedback matter. Right now, I&apos;m deepening my Next.js skills, practicing DSA, and exploring practical AI integrations.</p></div><div className="about-stats"><div><strong>04</strong><span>Selected builds</span></div><div><strong>Full-stack</strong><span>Primary focus</span></div><div><strong>Open</strong><span>To opportunities</span></div></div></div></section>
+
+      <section className="contact-section"><div className="contact-orb orb-one" aria-hidden="true" /><div className="contact-orb orb-two" aria-hidden="true" /><div className="shell contact-inner"><span className="section-kicker">Have a role, idea, or build in mind?</span><h2>Let&apos;s make something<br />useful together.</h2><a className="contact-email" href="mailto:jagratbisht60@gmail.com">jagratbisht60@gmail.com <span>↗</span></a><div className="social-row"><a href="https://github.com/Jagrat567" target="_blank" rel="noreferrer">GitHub</a><a href="https://www.linkedin.com/in/jagrat-bisht-253772416/" target="_blank" rel="noreferrer">LinkedIn</a><a href="https://x.com/jai_dev5" target="_blank" rel="noreferrer">X / Twitter</a></div></div></section>
+
+      <footer><div className="shell footer-inner"><p>© 2026 Jagrat Bisht</p><p>Designed with intention. Built for the web.</p><a href="#top">Back to top ↑</a></div></footer>
+    </main>
+  );
+}
