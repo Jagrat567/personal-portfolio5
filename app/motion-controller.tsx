@@ -32,7 +32,7 @@ export function MotionController() {
           .from('.hero-title-line', { yPercent: 115, rotate: 2, duration: 1.05, stagger: 0.12 }, '-=0.35')
           .from('.hero-lede', { y: 24, opacity: 0, duration: 0.65 }, '-=0.55')
           .from('.hero-actions .button', { y: 18, opacity: 0, duration: 0.55, stagger: 0.09 }, '-=0.42')
-          .from('.profile-card', { x: 45, y: 30, rotate: 7, scale: 0.92, opacity: 0, duration: 0.9 }, '-=0.9')
+          .from('.profile-card', { x: 45, y: 30, scale: 0.92, opacity: 0, duration: 0.9 }, '-=0.9')
           .from('.hero-rail', { x: -30, opacity: 0, duration: 0.55 }, '-=0.45');
 
         gsap.to('.proof-track', {
@@ -44,7 +44,6 @@ export function MotionController() {
 
         gsap.to('.profile-card', {
           yPercent: 10,
-          rotate: -1.5,
           ease: 'none',
           scrollTrigger: {
             trigger: '.hero',

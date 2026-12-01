@@ -1,5 +1,6 @@
 import { MotionController } from './motion-controller';
 import { ThemeToggle } from './theme-toggle';
+import Image from 'next/image';
 import { FaBookOpen, FaCompass, FaGamepad, FaGithub, FaLinkedinIn, FaMountain, FaXTwitter } from 'react-icons/fa6';
 
 const projects = [
@@ -51,7 +52,7 @@ export default function Home() {
           </div>
         </div>
         <aside className="profile-card" aria-label="Profile summary">
-          <div className="portrait-wrap"><img src="https://github.com/Jagrat567.png?size=360" width="360" height="360" alt="Jagrat Bisht" /><span className="availability-dot" title="Open to opportunities" /></div>
+          <div className="portrait-wrap"><Image src="/portrait-golden-gate.png" width={1254} height={1254} sizes="(max-width: 760px) 92vw, 326px" priority alt="Illustrated portrait of Jagrat Bisht with the Golden Gate Bridge" /><span className="availability-dot" title="Open to opportunities" /></div>
           <div className="profile-card-body"><span className="micro-label">Currently</span><p>Building full-stack apps, sharpening DSA, and exploring AI.</p><div className="mini-stack"><span>React</span><span>Next.js</span><span>Node.js</span><span>MongoDB</span></div></div>
         </aside>
         <div className="hero-rail" aria-hidden="true"><span>SCROLL TO DISCOVER</span><i /></div>
