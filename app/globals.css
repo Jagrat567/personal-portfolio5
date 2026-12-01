@@ -18,7 +18,7 @@ html[data-theme='light'] {
   color-scheme: light;
   --ink: #131512;
   --paper: #f2f0e9;
-  --muted: #70736a;
+  --muted: #595c54;
   --line: rgba(19, 21, 18, 0.15);
   --surface: #ffffff;
   --button-hover: #2d3029;
@@ -184,7 +184,7 @@ footer { background: #131512; color: #aeb1a7; }
   .hobby-grid { grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 640px) {
-  .shell { width: min(100% - 28px, 1180px); } .site-header { width: 100%; height: 74px; padding: 0 14px; grid-template-columns: 1fr auto; } .site-header nav { display: none; } .header-actions { gap: 11px; } .theme-toggle span:last-child { display: none; } .theme-toggle { width: 34px; height: 34px; justify-content: center; padding: 0; }
+  .shell { width: min(100% - 28px, 1180px); } .site-header { width: 100%; height: 74px; padding: 0 14px; grid-template-columns: 1fr auto; } .site-header nav { display: none; } .header-actions { gap: 11px; } .theme-toggle span:last-child { display: none; } .theme-toggle { width: 44px; height: 44px; justify-content: center; padding: 0; }
   .hero { min-height: auto; padding: 70px 0 90px; gap: 60px; } .hero-intro { flex-direction: column; gap: 20px; } .hero-intro > p { text-align: left; } .hero h1 { font-size: clamp(61px, 19vw, 88px); } .hero-lede { font-size: 17px; }
   .button { width: 100%; } .portrait-wrap { height: 290px; } .project-grid, .skills-grid, .about-columns, .about-stats { grid-template-columns: 1fr; }
   .work-section, .skills-section { padding: 90px 0; } .project-visual, .project-card:first-child .project-visual { height: 235px; } .project-card:first-child { padding: 22px; } .project-card:first-child .project-content h3 { font-size: 34px; } .project-content > p { min-height: auto; }

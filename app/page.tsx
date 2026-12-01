@@ -45,14 +45,14 @@ export default function Home() {
         <div className="hero-copy">
           <div className="hero-intro"><div className="eyebrow"><i /> Available for opportunities</div><p>Computer science student.<br />Building full-stack products.</p></div>
           <h1><span className="hero-title-mask"><span className="hero-title-line"><span className="accent-word">JAGRAT</span></span></span><span className="hero-title-mask"><span className="hero-title-line">BISHT</span></span></h1>
-          <p className="hero-lede">I design and build useful web products—from thoughtful interfaces to APIs, authentication, and data.</p>
+          <p className="hero-lede">Computer Science student learning and building across software, AI, and cloud</p>
           <div className="hero-actions">
             <a className="button button-primary" href="#work">Explore selected work <span>↓</span></a>
             <a className="button button-ghost" href="https://github.com/Jagrat567" target="_blank" rel="noreferrer">GitHub profile <span>↗</span></a>
           </div>
         </div>
         <aside className="profile-card" aria-label="Profile summary">
-          <div className="portrait-wrap"><Image src="/portrait-golden-gate.png" width={1254} height={1254} sizes="(max-width: 760px) 92vw, 326px" priority alt="Illustrated portrait of Jagrat Bisht with the Golden Gate Bridge" /><span className="availability-dot" title="Open to opportunities" /></div>
+          <div className="portrait-wrap"><Image src="/jagrat-bisht.jpg" width={1254} height={1254} sizes="(max-width: 760px) 92vw, 326px" priority alt="Jagrat Bisht, full-stack developer" /><span className="availability-dot" title="Open to opportunities" /></div>
           <div className="profile-card-body"><span className="micro-label">Currently</span><p>Building full-stack apps, sharpening DSA, and exploring AI.</p><div className="mini-stack"><span>React</span><span>Next.js</span><span>Node.js</span><span>MongoDB</span></div></div>
         </aside>
         <div className="hero-rail" aria-hidden="true"><span>SCROLL TO DISCOVER</span><i /></div>
@@ -66,7 +66,7 @@ export default function Home() {
           {projects.map((project) => (
             <article className={`project-card accent-${project.accent}`} key={project.title}>
               <div className="project-topline"><span>{project.number}</span><span>{project.kicker}</span></div>
-              <div className="project-visual"><div className="window-bar" aria-hidden="true"><i /><i /><i /><span>{project.title}</span></div><img className="project-screenshot" src={project.image} width="1264" height="712" loading="lazy" decoding="async" alt={project.imageAlt} /></div>
+              <div className="project-visual"><div className="window-bar" aria-hidden="true"><i /><i /><i /><span>{project.title}</span></div><Image className="project-screenshot" src={project.image} width={1264} height={712} sizes="(max-width: 900px) 92vw, 560px" alt={project.imageAlt} /></div>
               <div className="project-content"><h3>{project.title}</h3><p>{project.description}</p><div className="tag-row">{project.tags.map((tag) => <span key={tag}>{tag}</span>)}</div><div className="project-links"><a href={project.repo} target="_blank" rel="noreferrer">View source <span>↗</span></a>{project.live ? <a href={project.live} target="_blank" rel="noreferrer">Live product <span>↗</span></a> : null}</div></div>
             </article>
           ))}
